@@ -1,4 +1,4 @@
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.impute import SimpleImputer
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
@@ -13,7 +13,8 @@ def get_preprocessing_pipeline(df):
     ])
 
     categorical_pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="most_frequent"))
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("onehot", OneHotEncoder(handle_unknown="ignore"))
     ])
 
     preprocessor = ColumnTransformer([
